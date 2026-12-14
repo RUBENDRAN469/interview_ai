@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0B1020;
+  --color-bg-secondary: #10182B;
+  --color-card-surface: #151D32;
+  --color-elevated-surface: #1B2540;
+  --color-violet-electric: #8157F5;
+  --color-cyan-blue: #32C5F4;
+  --color-white-soft: #F4F6FF;
+  --color-muted-text: #9BA7C0;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+
+  /* Milestone 1 compatibility aliases */
+  --color-navy-deep: #0B1020;
+  --color-surface-dark: #151D32;
+  --color-surface-elevated: #1B2540;
+  --color-muted-slate: #9BA7C0;
+  --color-border-subtle: rgba(244, 246, 255, 0.08);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-primary: #0B1020;
+    --bg-secondary: #10182B;
+    --bg-card: #151D32;
+    --bg-elevated: #1B2540;
+    --accent-violet: #8157F5;
+    --accent-cyan: #32C5F4;
+    --text-primary: #F4F6FF;
+    --text-muted: #9BA7C0;
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #32C5F4;
+    outline-offset: 2px;
+  }
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(244, 246, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 246, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.glass-surface {
+  background: linear-gradient(180deg, rgba(21, 29, 50, 0.88) 0%, rgba(16, 24, 43, 0.92) 100%);
+  backdrop-filter: blur(16px);
+}
+
+.glass-elevated {
+  background: linear-gradient(180deg, rgba(27, 37, 64, 0.9) 0%, rgba(21, 29, 50, 0.94) 100%);
+  backdrop-filter: blur(18px);
+}
+
+.orb-core-gradient {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #F4F6FF 0%,
+    #32C5F4 26%,
+    #8157F5 65%,
+    #1B2540 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .glass-surface,
+  .glass-elevated {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}

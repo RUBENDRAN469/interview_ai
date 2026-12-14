@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="InterviewIQ AI Repository Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020" />
+      <stop offset="55%" stop-color="#10182B" />
+      <stop offset="100%" stop-color="#151D32" />
+    </linearGradient>
+    <radialGradient id="orbGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F4F6FF" />
+      <stop offset="28%" stop-color="#32C5F4" />
+      <stop offset="70%" stop-color="#8157F5" />
+      <stop offset="100%" stop-color="#1B2540" />
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8157F5" />
+      <stop offset="100%" stop-color="#32C5F4" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="24" fill="url(#bgGrad)" />
+  <rect x="1" y="1" width="1198" height="318" rx="23" fill="none" stroke="#F4F6FF" stroke-opacity="0.09" stroke-width="2" />
+
+  <!-- Subtle background glow circles -->
+  <circle cx="980" cy="80" r="140" fill="#8157F5" fill-opacity="0.12" />
+  <circle cx="220" cy="260" r="120" fill="#32C5F4" fill-opacity="0.08" />
+
+  <!-- AI Orb Emblem -->
+  <g transform="translate(155, 160)">
+    <circle cx="0" cy="0" r="78" fill="none" stroke="url(#accentGrad)" stroke-opacity="0.35" stroke-width="2" />
+    <circle cx="0" cy="0" r="62" fill="none" stroke="#32C5F4" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="6 6" />
+    <circle cx="0" cy="0" r="46" fill="url(#orbGrad)" />
+    <circle cx="-12" cy="-14" r="12" fill="#F4F6FF" fill-opacity="0.45" />
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="275" y="130" fill="#F4F6FF" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="-0.5">
+    InterviewIQ <tspan fill="url(#accentGrad)">AI</tspan>
+  </text>
+  <text x="278" y="172" fill="#9BA7C0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="400">
+    AI Mock Interview Coach · Speaking Intelligence · Rubric Feedback
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(278, 206)" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">
+    <rect x="0" y="0" width="140" height="34" rx="10" fill="#1B2540" stroke="#8157F5" stroke-opacity="0.5" />
+    <text x="70" y="22" text-anchor="middle" fill="#F4F6FF">React 19 + Vite</text>
+
+    <rect x="154" y="0" width="150" height="34" rx="10" fill="#1B2540" stroke="#32C5F4" stroke-opacity="0.5" />
+    <text x="229" y="22" text-anchor="middle" fill="#32C5F4">Express 5 + Zod</text>
+
+    <rect x="318" y="0" width="156" height="34" rx="10" fill="#1B2540" stroke="#8157F5" stroke-opacity="0.5" />
+    <text x="396" y="22" text-anchor="middle" fill="#F4F6FF">Voice Intelligence</text>
+
+    <rect x="488" y="0" width="176" height="34" rx="10" fill="#1B2540" stroke="#32C5F4" stroke-opacity="0.5" />
+    <text x="576" y="22" text-anchor="middle" fill="#32C5F4">OpenAI · Gemini · Claude</text>
+  </g>
+</svg>

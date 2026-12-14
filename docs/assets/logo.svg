@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="InterviewIQ AI Logo">
+  <defs>
+    <radialGradient id="logoOrb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F4F6FF" />
+      <stop offset="30%" stop-color="#32C5F4" />
+      <stop offset="72%" stop-color="#8157F5" />
+      <stop offset="100%" stop-color="#151D32" />
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#0B1020" />
+  <circle cx="128" cy="128" r="88" fill="none" stroke="#8157F5" stroke-opacity="0.45" stroke-width="4" />
+  <circle cx="128" cy="128" r="70" fill="none" stroke="#32C5F4" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="8 8" />
+  <circle cx="128" cy="128" r="54" fill="url(#logoOrb)" />
+  <circle cx="110" cy="108" r="14" fill="#F4F6FF" fill-opacity="0.5" />
+</svg>
