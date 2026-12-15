@@ -38,6 +38,15 @@ export async function connectDatabase() {
     }
   }
 
+  if (mongoose.connection.readyState === 1) {
+    return {
+      connected: true,
+      configured: true,
+      state: 'connected',
+      message: 'MongoDB already connected.',
+    }
+  }
+
   attachConnectionListeners()
 
   try {

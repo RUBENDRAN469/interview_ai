@@ -1,8 +1,27 @@
 import { ApiError } from '../utils/ApiError.js'
 import { env } from './env.js'
 
+function getVercelSystemOrigins() {
+  if (!process.env.VERCEL) return []
+  return [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]
+    .filter(Boolean)
+    .map((host) =>
+      host.startsWith('http://') || host.startsWith('https://')
+        ? host.replace(/\/+$/, '')
+        : `https://${host.replace(/\/+$/, '')}`
+    )
+}
+
 function isAllowedOrigin(origin) {
   if (env.corsOrigins.includes(origin)) {
+    return true
+  }
+
+  if (getVercelSystemOrigins().includes(origin)) {
     return true
   }
 

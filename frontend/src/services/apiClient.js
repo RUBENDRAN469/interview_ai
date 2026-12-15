@@ -2,7 +2,8 @@ import axios from 'axios'
 import { getSessionTokenForInterview } from '../features/interviewSetup/storage.js'
 
 const API_BASE_URL =
-  import.meta.env?.VITE_API_BASE_URL?.replace(/\/+$/, '') || 'http://localhost:5000'
+  import.meta.env?.VITE_API_BASE_URL?.replace(/\/+$/, '') ||
+  (import.meta.env?.PROD ? '' : 'http://localhost:5000')
 
 const NON_SESSION_SEGMENTS = new Set([
   'configure',
