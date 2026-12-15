@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "InterviewIQ AI backend API server (Milestone 1 Foundation)",
   "type": "module",
-  "main": "src/server.js",
+  "main": "src/app.js",
   "engines": {
     "node": ">=20.0.0"
   },

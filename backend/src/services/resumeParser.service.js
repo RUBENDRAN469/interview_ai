@@ -1,7 +1,28 @@
 import path from 'node:path'
-import mammoth from 'mammoth'
-import { PDFParse, PasswordException } from 'pdf-parse'
 import { ApiError } from '../utils/ApiError.js'
+
+let pdfDepsPromise = null
+
+async function loadPdfDependencies() {
+  if (!pdfDepsPromise) {
+    pdfDepsPromise = (async () => {
+      const workerMod = await import('pdf-parse/worker').catch(() => null)
+      const pdfMod = await import('pdf-parse')
+      if (workerMod?.getData && typeof pdfMod.PDFParse?.setWorker === 'function') {
+        pdfMod.PDFParse.setWorker(workerMod.getData())
+      }
+      return {
+        PDFParse: pdfMod.PDFParse,
+        PasswordException: pdfMod.PasswordException,
+        CanvasFactory: workerMod?.CanvasFactory,
+      }
+    })().catch((err) => {
+      pdfDepsPromise = null
+      throw err
+    })
+  }
+  return pdfDepsPromise
+}
 
 const ALLOWED_PDF_MIMES = new Set(['application/pdf', 'application/x-pdf'])
 const ALLOWED_DOCX_MIMES = new Set([
@@ -97,13 +118,27 @@ export async function extractResumeTextFromFile(file) {
       )
     }
 
-    const parser = new PDFParse({ data: file.buffer })
+    let pdfDeps
+    try {
+      pdfDeps = await loadPdfDependencies()
+    } catch {
+      throw new ApiError(
+        503,
+        'PDF parser runtime is unavailable in this server environment. Please try uploading a .docx resume.',
+        'PDF_PARSER_UNAVAILABLE'
+      )
+    }
+
+    const { PDFParse, PasswordException, CanvasFactory } = pdfDeps
+    const parser = new PDFParse(
+      CanvasFactory ? { data: file.buffer, CanvasFactory } : { data: file.buffer }
+    )
     try {
       const result = await parser.getText()
       extracted = sanitizeExtractedText(result?.text || '')
     } catch (err) {
       if (
-        err instanceof PasswordException ||
+        (PasswordException && err instanceof PasswordException) ||
         /password|encrypt/i.test(err?.message || '')
       ) {
         throw new ApiError(
@@ -139,6 +174,8 @@ export async function extractResumeTextFromFile(file) {
     }
 
     try {
+      const mammothMod = await import('mammoth')
+      const mammoth = mammothMod.default || mammothMod
       const result = await mammoth.extractRawText({ buffer: file.buffer })
       extracted = sanitizeExtractedText(result?.value || '')
     } catch {

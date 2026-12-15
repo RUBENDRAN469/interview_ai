@@ -3,22 +3,47 @@ import { z } from 'zod'
 
 dotenv.config()
 
+const emptyToUndefined = (val) =>
+  typeof val === 'string' && val.trim() === '' ? undefined : val
+
 const envSchema = z.object({
-  NODE_ENV: z
-    .enum(['development', 'test', 'production'])
-    .default('development'),
-  PORT: z.coerce.number().int().min(1).max(65535).default(5000),
+  NODE_ENV: z.preprocess(
+    emptyToUndefined,
+    z.enum(['development', 'test', 'production']).default('development')
+  ),
+  PORT: z.preprocess(
+    emptyToUndefined,
+    z.coerce.number().int().min(1).max(65535).default(5000)
+  ),
   MONGODB_URI: z.string().trim().optional().default(''),
-  MONGODB_DB_NAME: z.string().trim().optional().default('interviewiq_ai'),
-  CORS_ORIGIN: z.string().trim().default('http://localhost:5173'),
-  RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(900000),
-  RATE_LIMIT_MAX: z.coerce.number().int().positive().default(100),
-  AI_PROVIDER: z
-    .enum(['unconfigured', 'openai', 'gemini', 'anthropic'])
-    .default('unconfigured'),
+  MONGODB_DB_NAME: z.preprocess(
+    emptyToUndefined,
+    z.string().trim().optional().default('interviewiq_ai')
+  ),
+  CORS_ORIGIN: z.preprocess(
+    emptyToUndefined,
+    z.string().trim().default('http://localhost:5173')
+  ),
+  RATE_LIMIT_WINDOW_MS: z.preprocess(
+    emptyToUndefined,
+    z.coerce.number().int().positive().default(900000)
+  ),
+  RATE_LIMIT_MAX: z.preprocess(
+    emptyToUndefined,
+    z.coerce.number().int().positive().default(100)
+  ),
+  AI_PROVIDER: z.preprocess(
+    emptyToUndefined,
+    z
+      .enum(['unconfigured', 'openai', 'gemini', 'anthropic'])
+      .default('unconfigured')
+  ),
   AI_MODEL: z.string().trim().optional().default(''),
   AI_API_KEY: z.string().trim().optional().default(''),
-  AI_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
+  AI_TIMEOUT_MS: z.preprocess(
+    emptyToUndefined,
+    z.coerce.number().int().positive().default(15000)
+  ),
 })
 
 const parsed = envSchema.safeParse(process.env)
